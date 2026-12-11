@@ -1,5 +1,6 @@
 function createClinic({ limit, tokens } = {}) {
   const maxLimit = limit || 20;
+  const WAITING_ROOM_LIMIT = 10;
   const clinicTokens = tokens ? [...tokens] : [];
 
   function book({ name, phone }) {
@@ -40,6 +41,15 @@ function createClinic({ limit, tokens } = {}) {
     ).length;
     if (activeCount >= maxLimit) {
       return { ok: false, error: "Daily limit reached" };
+    }
+
+    // R8: At most 10 tokens can be waiting at the same time.
+    // Called and cancelled tokens do not count towards this number.
+    const waitingCount = clinicTokens.filter(
+      t => t.status === "waiting"
+    ).length;
+    if (waitingCount >= WAITING_ROOM_LIMIT) {
+      return { ok: false, error: "Waiting room is full" };
     }
 
     // R1: Tokens start at 1 and go up by 1.
