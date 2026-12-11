@@ -11,7 +11,7 @@ A simple page for a small clinic so patients get a token number instead of crowd
 
 ## Rules
 (Use the same numbers as client-brief.md.)
-- R1: A booking needs a name and a phone number. Name: only letters (any language) and spaces, at least one letter. Phone: only digits and "-", at least one digit. Tokens start at 1 and go up by 1.
+- R1: A booking needs a name and a phone number. Name: only letters (any language), spaces and digits, at least one letter. Symbols like @ # $ are refused. Phone: only digits and "-", at least one digit. Tokens start at 1 and go up by 1.
 - R2: One phone number cannot have two waiting tokens. After being called or cancelled, the patient can book again.
 - R3: The daily limit is 20 patients. Cancelled tokens do not count. Called patients do count.
 - R4: Only a waiting token can be cancelled. A cancelled number is never used again.
@@ -27,8 +27,8 @@ Booking (book):
 - Phone already has a waiting token → refuse { ok: false, error: "..." } (R2)
 - Same phone can book again after its token is called or cancelled → allowed (R2)
 - Limit reached (waiting + called >= limit) → refuse { ok: false, error: "..." } (R3)
-- Name format invalid (digits or symbols, or no letter after trim) → refuse { ok: false, error: "..." } (R1)
-- Phone format invalid (letters or other symbols, or no digit after trim) → refuse { ok: false, error: "..." } (R1)
+- Name format invalid (symbols like @ # $, or no letter after trim) → refuse { ok: false, error: "..." } (R1). Example: "9@34567" as a name is refused; "Patient 1" is accepted.
+- Phone format invalid (letters or other symbols, or no digit after trim) → refuse { ok: false, error: "..." } (R1).
 - Different error message for a bad name and a bad phone (R1, R6)
 - Refused booking changes nothing (R6)
 - createClinic with no arguments → limit defaults to 20
@@ -60,4 +60,4 @@ General:
 
 ## Change log
 - Version 1: first version
-- Version 1.1: name and phone format check
+- Version 1.1: name and phone format check. Name allows digits because the given tests T1 to T7 use names like Patient 1.

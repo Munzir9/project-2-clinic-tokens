@@ -11,6 +11,19 @@ function createClinic({ limit, tokens } = {}) {
       return { ok: false, error: "Phone is required" };
     }
 
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+
+    // R1 (format): Name — only letters (any language) and spaces, at least one letter.
+    if (!/^[\p{L} ]+$/u.test(trimmedName) || !/[\p{L}]/u.test(trimmedName)) {
+      return { ok: false, error: "Name must contain only letters and spaces" };
+    }
+
+    // R1 (format): Phone — only digits and "-", at least one digit.
+    if (!/^[\d-]+$/.test(trimmedPhone) || !/\d/.test(trimmedPhone)) {
+      return { ok: false, error: "Phone must contain only digits and hyphens" };
+    }
+
     // R2: One phone number cannot have two waiting tokens.
     // After being called or cancelled, the patient can book again.
     const phoneHasWaiting = clinicTokens.some(
@@ -36,8 +49,8 @@ function createClinic({ limit, tokens } = {}) {
 
     clinicTokens.push({
       token: nextToken,
-      name: name.trim(),
-      phone: phone.trim(),
+      name: trimmedName,
+      phone: trimmedPhone,
       status: "waiting",
     });
     return { ok: true, token: nextToken };
