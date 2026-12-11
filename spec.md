@@ -18,6 +18,7 @@ A simple page for a small clinic so patients get a token number instead of crowd
 - R5: "Call next" picks the lowest waiting token and marks it called.
 - R6: If something is refused, or nobody is waiting, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: At most 10 tokens can be waiting at the same time. If 10 are already waiting, a new booking is refused with a clear message. Called and cancelled tokens do not count towards this number. The daily limit R3 stays at 20.
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -27,13 +28,15 @@ Booking (book):
 - Phone already has a waiting token → refuse { ok: false, error: "..." } (R2)
 - Same phone can book again after its token is called or cancelled → allowed (R2)
 - Limit reached (waiting + called >= limit) → refuse { ok: false, error: "..." } (R3)
+- Waiting room full (10 waiting tokens) → refuse { ok: false, error: "..." } (R8). Called and cancelled tokens do not count towards the 10.
+- R3 still applies on top of R8: both limits are checked independently.
 - Name format invalid (symbols like @ # $, or no letter after trim) → refuse { ok: false, error: "..." } (R1). Example: "9@34567" as a name is refused; "Patient 1" is accepted.
 - Phone format invalid (letters or other symbols, or no digit after trim) → refuse { ok: false, error: "..." } (R1).
 - Different error message for a bad name and a bad phone (R1, R6)
 - Refused booking changes nothing (R6)
 - createClinic with no arguments → limit defaults to 20
 - Token number is always max(all existing tokens) + 1; cancelled numbers never reused (R4)
-- Book check order: R1 (empty), then R1 (format), then R2, then R3.
+- Book check order: R1 (empty), then R1 (format), then R2, then R3, then R8.
 
 Cancelling (cancel):
 - Token number does not exist → refuse { ok: false, error: "..." } (R4, R6)
@@ -61,3 +64,4 @@ General:
 ## Change log
 - Version 1: first version
 - Version 1.1: name and phone format check. Name allows digits because the given tests T1 to T7 use names like Patient 1.
+- Version 2: added R8, waiting room limit of 10.

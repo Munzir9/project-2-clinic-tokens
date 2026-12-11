@@ -15,11 +15,12 @@
 ## Functions
 (Which function follows which rule?)
 - createClinic({ limit, tokens }): sets up the clinic. limit defaults to 20 if not given. tokens is saved data. Both optional.
-- book({ name, phone }): follows R1, R2, R3. Check order: R1 (empty), then R1 (format), then R2, then R3. Name and phone format validation lives in logic.js, not ui.js. ui.js only shows the error message. Returns { ok: true, token } or { ok: false, error }.
+- book({ name, phone }): follows R1, R2, R3, R8. Check order: R1 (empty), then R1 (format), then R2, then R3, then R8. Name and phone format validation lives in logic.js, not ui.js. ui.js only shows the error message. Returns { ok: true, token } or { ok: false, error }.
 - cancel(token): follows R4. Only waiting tokens can be cancelled; cancelled numbers never reused. Returns { ok: true } or { ok: false, error }.
 - callNext(): follows R5. Picks the lowest waiting token and marks it called. Returns { ok: true, token } or { ok: false, error }.
 - getTokens(): returns the full list [{ token, name, phone, status }] so the page can show all tokens.
 - No function names change.
+- The waiting room limit 10 is a constant in logic.js.
 
 ## How we will test
 - Run the given tests T1 to T8 in tests.js. Do not change tests.js, tests.html or test-tool.js.
