@@ -2,10 +2,10 @@
 
 ## Files
 (What does each file do?)
-- index.html: the page. Shows the booking form, cancel input, call-next button, and the token list. Loads index.html, logic.js and ui.js with normal <script> tags (not type="module").
+- index.html: the page. Shows the booking form, cancel input, call-next button, and the token list. Loads logic.js first, then ui.js, with normal <script> tags (not type="module").
 - logic.js: the rules only. Holds createClinic({ limit, tokens }) which returns book, cancel, callNext, getTokens. It must not touch the page or localStorage. It receives saved data through createClinic({ tokens }).
-- ui.js: the buttons and saving. Handles clicks, reads inputs, calls logic.js functions, shows results and error messages on the page, and saves/loads data with localStorage under key "clinicTokens". ui.js does not exist yet; it will be created after the specs are ready.
-- tests.js: given tests T1 to T8. Do not change test-tool.js, tests.html or tests T1 to T8 in tests.js.
+- ui.js: the buttons and saving. Handles clicks, reads inputs, calls logic.js functions, shows results and error messages on the page, and saves/loads data with localStorage under key "clinicTokens". After every successful action, ui.js saves the result of getTokens() to localStorage. ui.js does not exist yet; it will be created after the specs are ready.
+- tests.js: given tests T1 to T8. Do not change tests T1 to T8 in tests.js, tests.html or test-tool.js.
 
 ## Data
 (What do we save, and what does it look like?)

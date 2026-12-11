@@ -1,7 +1,7 @@
 # spec.md: WHAT we are building
 
 ## Goal
-A simple page for a small clinic so patients get a token number instead of crowding the desk, and staff can call the next patient. Patients book with a name and phone number, can cancel their own waiting token, and all tokens are shown with their status: waiting, called, or cancelled.
+A simple page for a small clinic so patients get a token number instead of crowding the desk, and staff can call the next patient. Patients book with a name and phone number, can cancel a waiting token, and all tokens are shown with their status: waiting, called, or cancelled.
 
 ## Features
 - Book a token (name, phone)
