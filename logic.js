@@ -14,9 +14,9 @@ function createClinic({ limit, tokens } = {}) {
     const trimmedName = name.trim();
     const trimmedPhone = phone.trim();
 
-    // R1 (format): Name — only letters (any language) and spaces, at least one letter.
-    if (!/^[\p{L} ]+$/u.test(trimmedName) || !/[\p{L}]/u.test(trimmedName)) {
-      return { ok: false, error: "Name must contain only letters and spaces" };
+    // R1 (format): Name — only letters (any language), spaces and digits, at least one letter.
+    if (!/^[\p{L}\d ]+$/u.test(trimmedName) || !/[\p{L}]/u.test(trimmedName)) {
+      return { ok: false, error: "Name must contain only letters, digits and spaces" };
     }
 
     // R1 (format): Phone — only digits and "-", at least one digit.
