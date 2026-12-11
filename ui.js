@@ -1,4 +1,22 @@
-const clinic = createClinic({ limit: 20 });
+const STORAGE_KEY = "clinicTokens";
+
+function loadTokens() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed;
+  } catch (e) {
+    // corrupt data → start fresh
+  }
+  return [];
+}
+
+function saveTokens() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(clinic.getTokens()));
+}
+
+const clinic = createClinic({ limit: 20, tokens: loadTokens() });
 
 const errorEl = document.getElementById("error");
 const bookForm = document.getElementById("bookForm");
@@ -37,6 +55,7 @@ bookForm.addEventListener("submit", function (event) {
   if (result.ok) {
     bookName.value = "";
     bookPhone.value = "";
+    saveTokens();
     renderTokens();
   } else {
     showError(result.error);
@@ -49,6 +68,7 @@ cancelForm.addEventListener("submit", function (event) {
   const result = clinic.cancel(Number(cancelToken.value));
   if (result.ok) {
     cancelToken.value = "";
+    saveTokens();
     renderTokens();
   } else {
     showError(result.error);
@@ -59,6 +79,7 @@ callNextBtn.addEventListener("click", function () {
   clearError();
   const result = clinic.callNext();
   if (result.ok) {
+    saveTokens();
     renderTokens();
   } else {
     showError(result.error);
