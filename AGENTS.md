@@ -25,6 +25,8 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Do only one task at a time, then stop and tell me how to check it.
+- Show me any command before you run it, and say why.
+- If a task does not match a rule R1 to R7 in spec.md, do not do it.
+- If a test fails, first tell me if the problem is in the spec or in the code. Do not fix it blindly.
+- If a function name or data format changes, update AGENTS.md, spec.md, plan.md and tasks.md before the code.
